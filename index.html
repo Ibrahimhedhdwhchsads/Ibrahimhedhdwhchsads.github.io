@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NørdSkak — Spil, lær og bliv bedre</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2320202a%22/><text y=%22.82em%22 x=%22.12em%22 font-size=%2280%22 fill=%22white%22>♞</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NørdSkak hjem">
+      <span class="brand-mark">♞</span>
+      <span>NØRD<span>SKAK</span></span>
+    </a>
+    <nav class="nav" aria-label="Primær navigation">
+      <button class="nav-link active" data-view="play">Spil</button>
+      <button class="nav-link" data-view="puzzles">Opgaver</button>
+      <button class="nav-link" data-view="learn">Lær</button>
+      <button class="nav-link" data-view="community">Fællesskab</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="themeBtn" aria-label="Skift tema">☼</button>
+      <div class="rating"><span>★</span> 1248</div>
+      <button class="avatar" aria-label="Åbn profil">LN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Din daglige skakoplevelse</p>
+        <h1>Bliv skarpere,<br><em>ét træk ad gangen.</em></h1>
+      </div>
+      <div class="streak-card">
+        <div class="streak-icon">🔥</div>
+        <div><strong>7 dages stime</strong><span>Fortsæt i dag!</span></div>
+        <div class="week">
+          <i class="done">✓</i><i class="done">✓</i><i class="done">✓</i><i class="done">✓</i><i class="done">✓</i><i class="done">✓</i><i class="today">I</i>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <article class="game-card">
+        <div class="game-card-head">
+          <div>
+            <span class="status-dot"></span>
+            <strong> Hurtig hurtigspil</strong>
+          </div>
+          <span class="clock">10 + 0</span>
+        </div>
+
+        <div class="board-wrap">
+          <div class="player player-top">
+            <div class="mini-avatar black">AM</div>
+            <div><strong>Mads Andersen</strong><span>1284</span></div>
+            <div class="captured" id="capturedTop"></div>
+          </div>
+          <div id="board" class="board" aria-label="Skakbræt"></div>
+          <div class="player player-bottom">
+            <div class="mini-avatar white">LN</div>
+            <div><strong>Laura Nielsen</strong><span>1248</span></div>
+            <div class="captured" id="capturedBottom"></div>
+          </div>
+        </div>
+
+        <div class="game-actions">
+          <button class="secondary-button" id="undoBtn">↶ Fortryd</button>
+          <button class="secondary-button" id="hintBtn">💡 Tip</button>
+          <button class="primary-button" id="newGameBtn">Nyt spil <span>→</span></button>
+        </div>
+      </article>
+
+      <aside class="side-column">
+        <article class="focus-card">
+          <div class="card-title">
+            <div><span class="title-icon purple">◎</span><strong>Dagens opgave</strong></div>
+            <span class="xp">+120 XP</span>
+          </div>
+          <div class="puzzle-preview">
+            <div class="tiny-board" id="tinyBoard"></div>
+            <div>
+              <span class="tag">Taktik</span>
+              <h3>Find dronningen</h3>
+              <p>Hvid til trækket</p>
+            </div>
+          </div>
+          <button class="full-button" id="puzzleBtn">Løs opgave <span>→</span></button>
+        </article>
+
+        <article class="progress-card">
+          <div class="card-title">
+            <div><span class="title-icon orange">⌁</span><strong>Din udvikling</strong></div>
+            <button class="text-button">Se alle</button>
+          </div>
+          <div class="progress-row">
+            <div class="progress-ring" style="--progress:72"><span>72%</span></div>
+            <div class="progress-info">
+              <div><span>Ugens mål</span><strong>18 / 25</strong></div>
+              <div class="bar"><i style="width:72%"></i></div>
+              <small>7 opgaver tilbage</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <span class="tag green">Næste lektion</span>
+          <h3>Mestre gåbens hemmelighed</h3>
+          <p>5 min · Åbninger</p>
+          <button id="lessonBtn" aria-label="Åbn lektion">→</button>
+        </article>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <article class="section-block">
+        <div class="section-heading">
+          <div><span class="heading-kicker">Taktik</span><h2>Øv dine svagheder</h2></div>
+          <button class="text-button">Vis alle →</button>
+        </div>
+        <div class="topic-grid">
+          <button class="topic-card">
+            <span class="topic-icon peach">♘</span>
+            <div><strong>Gafler</strong><small>32 opgaver</small></div>
+            <span class="topic-progress">68%</span>
+          </button>
+          <button class="topic-card">
+            <span class="topic-icon mint">♛</span>
+            <div><strong>Skakmat</strong><small>24 opgaver</small></div>
+            <span class="topic-progress">45%</span>
+          </button>
+          <button class="topic-card">
+            <span class="topic-icon blue">♜</span>
+            <div><strong>Udvikling</strong><small>18 opgaver</small></div>
+            <span class="topic-progress">31%</span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog id="lessonDialog">
+    <button class="dialog-close" aria-label="Luk">×</button>
+    <span class="tag green">Lekion · Åbninger</span>
+    <h2>Mestre gåbens hemmelighed</h2>
+    <p>Kontrollér centrum tidligt og udvikl dine lette brikker. Dronningen skal helst vente, indtil dine springere og løbere er klar.</p>
+    <div class="lesson-position">♟ ♟ ♟<br> ♘ &nbsp;♙</div>
+    <button class="primary-button" id="startLessonBtn">Start lektion <span>→</span></button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
